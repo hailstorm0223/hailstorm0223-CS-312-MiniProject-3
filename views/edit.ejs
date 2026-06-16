@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Post</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Edit Blog Post</h1>
+
+        <form action="/posts/<%= post.id %>/edit" method="POST" class="post-form">
+
+            <input
+                type="text"
+                name="creator"
+                value="<%= post.creator %>"
+                required
+            >
+
+            <input
+                type="text"
+                name="title"
+                value="<%= post.title %>"
+                required
+            >
+
+            <textarea
+                name="content"
+                required
+            ><%= post.content %></textarea>
+
+            <button type="submit">
+                Save Changes
+            </button>
+
+        </form>
+
+        <a href="/">Back to Home</a>
+
+    </div>
+
+</body>
+</html>
