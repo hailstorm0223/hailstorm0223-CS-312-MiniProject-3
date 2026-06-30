@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Sign Up</h1>
+
+        <% if (error) { %>
+            <p class="error"><%= error %></p>
+        <% } %>
+
+        <form action="/signup" method="POST" class="post-form">
+            <input type="text" name="user_id" placeholder="Choose a User ID" required>
+            <input type="password" name="password" placeholder="Choose a Password" required>
+            <input type="text" name="name" placeholder="Your Name" required>
+            <button type="submit">Create Account</button>
+        </form>
+
+        <p>Already have an account? <a href="/signin">Sign in here</a></p>
+        <a href="/">Back to Home</a>
+
+    </div>
+
+</body>
+</html>

@@ -10,14 +10,7 @@
 
         <h1>Edit Blog Post</h1>
 
-        <form action="/posts/<%= post.id %>/edit" method="POST" class="post-form">
-
-            <input
-                type="text"
-                name="creator"
-                value="<%= post.creator %>"
-                required
-            >
+        <form action="/posts/<%= post.blog_id %>/edit" method="POST" class="post-form">
 
             <input
                 type="text"
@@ -29,11 +22,9 @@
             <textarea
                 name="content"
                 required
-            ><%= post.content %></textarea>
+            ><%= post.body %></textarea>
 
-            <button type="submit">
-                Save Changes
-            </button>
+            <button type="submit">Save Changes</button>
 
         </form>
 

@@ -1,77 +1,79 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Blog App</title>
+    <title>Blog Web Application</title>
     <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
 
     <div class="container">
 
-        <h1>My Blog</h1>
+        <h1>Blog Web Application</h1>
 
-        <form action="/posts" method="POST" class="post-form">
+        <nav>
+            <% if (user) { %>
+                <p>Signed in as <strong><%= user.name %></strong></p>
 
-            <input
-                type="text"
-                name="creator"
-                placeholder="Your Name"
-                required
-            >
+                <form action="/logout" method="POST">
+                    <button type="submit">Logout</button>
+                </form>
+            <% } else { %>
+                <a href="/signin">Sign In</a>
+                <a href="/signup">Sign Up</a>
+            <% } %>
+        </nav>
 
-            <input
-                type="text"
-                name="title"
-                placeholder="Blog Title"
-                required
-            >
+        <% if (user) { %>
+            <form action="/posts" method="POST" class="post-form">
+                <input
+                    type="text"
+                    name="title"
+                    placeholder="Blog Title"
+                    required
+                >
 
-            <textarea
-                name="content"
-                placeholder="Write your post here..."
-                required
-            ></textarea>
+                <textarea
+                    name="content"
+                    placeholder="Write your post here..."
+                    required
+                ></textarea>
 
-            <button type="submit">
-                Create Post
-            </button>
-
-        </form>
+                <button type="submit">Create Post</button>
+            </form>
+        <% } else { %>
+            <p>Please sign in to create a blog post.</p>
+        <% } %>
 
         <hr>
 
         <% posts.forEach(post => { %>
 
             <div class="post-card">
-
                 <h2><%= post.title %></h2>
 
                 <p class="meta">
-                    By <strong><%= post.creator %></strong>
+                    By <strong><%= post.creator_name %></strong>
                 </p>
 
                 <p class="meta">
-                    <%= post.createdAt %>
+                    <%= new Date(post.date_created).toLocaleString() %>
                 </p>
 
                 <p>
-                    <%= post.content %>
+                    <%= post.body %>
                 </p>
 
-                <a href="/posts/<%= post.id %>/edit">
-                    Edit
-                </a>
+                <% if (user && user.user_id === post.creator_user_id) { %>
+                    <a href="/posts/<%= post.blog_id %>/edit">Edit</a>
 
-                <form
-                    action="/posts/<%= post.id %>/delete"
-                    method="POST"
-                    style="display:inline;"
-                >
-                    <button type="submit">
-                        Delete
-                    </button>
-                </form>
-
+                    <form
+                        action="/posts/<%= post.blog_id %>/delete"
+                        method="POST"
+                        style="display:inline;"
+                    >
+                        <button type="submit">Delete</button>
+                    </form>
+                <% } %>
             </div>
 
         <% }) %>
